@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EasyDocs
 
-## Getting Started
+A lightweight collaborative document editor inspired by Google Docs.
 
-First, run the development server:
+## Features
+- Create, rename, edit and save documents
+- Bold, italic, underline, headings, bulleted and numbered lists
+- Upload `.txt` or `.md` files (max 500 KB) as new documents
+- Share documents with another user
+- Recent, My documents and Shared with me views
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Tech stack
+Next.js, TypeScript, Tailwind CSS, TipTap, Supabase (Postgres), Vitest, Vercel
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Test accounts
+No password needed. Use the **Alice** / **Bob** buttons in the header.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To test sharing:
+1. As Alice, create a document and save it.
+2. Choose Bob and click **Share**.
+3. Return to the home page, switch to Bob and open **Shared with me**.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Local setup
+Requires Node.js 22.12 or higher and a free Supabase project.
 
-## Learn More
+1. Install dependencies: `npm install`
+2. Run `supabase/schema.sql` in the Supabase SQL Editor.
+3. Create `.env.local`:
+   ```
+   SUPABASE_URL=your-project-url
+   SUPABASE_SECRET_KEY=your-secret-key
+   ```
+4. Start the app: `npm run dev`
+5. Open http://localhost:3000
 
-To learn more about Next.js, take a look at the following resources:
+## Tests
+`npm test` covers access rules and file import.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Limitations
+- Login is mocked, so anyone with the URL can act as Alice or Bob. Do not store private data.
+- Shared users can edit; there is no view-only role or unshare.
+- No real-time collaboration. The last save wins.
+- Saving is manual.
+- `.docx` is not supported.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Next steps (with 2-4 more hours)
+1. Real authentication
+2. Autosave and save-conflict detection
+3. View/edit roles and unshare
