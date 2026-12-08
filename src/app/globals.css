@@ -24,3 +24,11 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.editor h1 { font-size: 2rem; font-weight: 700; }
+.editor h2 { font-size: 1.5rem; font-weight: 700; }
+.editor ul { list-style: disc; padding-left: 1.5rem; }
+.editor ol { list-style: decimal; padding-left: 1.5rem; }
+
+:root { color-scheme: light; --background: #ffffff; --foreground: #1f1f1f; }
+.editor .tiptap { min-height: 800px; }
