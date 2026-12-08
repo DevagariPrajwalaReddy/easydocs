@@ -4,6 +4,7 @@ import { db } from "@/lib/supabase";
 import { switchUser, createDocument } from "./actions";
 import Upload from "./Upload";
 import Sidebar from "./Sidebar";
+import DeleteButton from "./DeleteButton";
 
 const formatDate = (value: string) =>
   new Date(value).toLocaleString("en-IN", {
@@ -76,6 +77,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ v
                     <th className="px-3">Access</th>
                     <th className="px-3">Created</th>
                     <th className="px-3">Last modified</th>
+                    <th><span className="sr-only">Actions</span></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -90,6 +92,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ v
                       <td className="px-3">{d.owner_id === currentUser.id ? "Owned" : "Shared"}</td>
                       <td className="whitespace-nowrap px-3">{formatDate(d.created_at)}</td>
                       <td className="whitespace-nowrap px-3">{formatDate(d.updated_at)}</td>
+                      <td>{d.owner_id === currentUser.id && <DeleteButton id={d.id} title={d.title} />}</td>
                     </tr>
                   ))}
                 </tbody>

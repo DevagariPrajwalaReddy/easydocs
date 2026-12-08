@@ -66,3 +66,11 @@ export async function uploadDocument(_message: string, formData: FormData) {
   if (error) return "Could not upload";
   redirect(`/documents/${data.id}`);
 }
+
+export async function deleteDocument(id: string) {
+  const { currentUser } = await getSession();
+  const { error } = await db.from("documents")
+    .delete().eq("id", id).eq("owner_id", currentUser.id);
+  if (error) throw new Error("Could not delete");
+  revalidatePath("/");
+}
